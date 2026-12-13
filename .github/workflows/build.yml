@@ -17,12 +17,5 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npm run build
-      - run: npm audit --audit-level=high
-      - name: Identify compatible patched lock entries
-        if: failure()
-        run: |
-          cp package-lock.json /tmp/previous.json
-          npm update ws http-proxy-middleware --ignore-scripts --package-lock-only
-          node -e "let p=require('/tmp/previous.json').packages; for(let [k,v] of Object.entries(require('./package-lock.json').packages)) if(JSON.stringify(p[k])!==JSON.stringify(v)) console.log('PATCHJSON',JSON.stringify([k,v]))"
-          npm view css-what@8.0.1 version engines exports dist.integrity
+      - run: npm test
+      - run: npm audit --audit-level=moderate
